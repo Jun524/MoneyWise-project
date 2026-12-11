@@ -1,0 +1,16 @@
+.venv/
+.venv-old/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+local.settings.json
+data/
+reports/
+*.db
+*.sqlite
+*.sqlite3

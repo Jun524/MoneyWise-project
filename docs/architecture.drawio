@@ -1,0 +1,183 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-11T06:00:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="budget-cloud-v1" name="개인소비분석_1차_논리아키텍처">
+    <mxGraphModel dx="1600" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="790" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="heading" value="MoneyWise | 개인 소비 분석 및 예산 관리" style="text;html=1;align=left;verticalAlign=middle;fontFamily=NanumGothic;fontSize=30;fontStyle=1;fontColor=#1C3652;" vertex="1" parent="1">
+          <mxGeometry x="45" y="24" width="1300" height="51" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="최종 소스코드 기준 아키텍처  |  Azure 클라우드 배포 검증은 별도 수행" style="text;html=1;align=left;verticalAlign=middle;fontFamily=NanumGothic;fontSize=16;fontColor=#526A83;" vertex="1" parent="1">
+          <mxGeometry x="46" y="83" width="1360" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="azureBoundary" value="Microsoft Azure / 리소스 그룹 (Microsoft Entra ID는 글로벌 인증 서비스)" style="rounded=1;whiteSpace=wrap;html=1;container=0;fillColor=#F8FBFF;strokeColor=#83B5D9;strokeWidth=2;dashed=1;verticalAlign=top;spacingTop=14;spacingLeft=14;fontFamily=NanumGothic;fontSize=18;fontStyle=1;fontColor=#006C8D;" vertex="1" parent="1">
+          <mxGeometry x="237" y="145" width="1310" height="541" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="실선: 조회·저장·보고서 흐름   |   점선: 모니터링   |   로컬 개발: SQLite (Azure 배포 시 사용하지 않음)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F6F9;strokeColor=#DFE5EC;fontFamily=NanumGothic;fontSize=14;align=center;fontColor=#526A83;" vertex="1" parent="1">
+          <mxGeometry x="253" y="708" width="1288" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="user" value="사용자" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#263B53;strokeColor=#263B53;fontFamily=NanumGothic;fontSize=15;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=5;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="36" y="329" width="111" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="user_caption" value="브라우저&lt;br&gt;소비 입력·조회" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=top;fontFamily=NanumGothic;fontSize=13;fontColor=#263F56;" vertex="1" parent="1">
+          <mxGeometry x="-4" y="413" width="191" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="auth" value="Entra ID" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#3673C7;strokeColor=#3673C7;fontFamily=NanumGothic;fontSize=15;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=5;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="288" y="216" width="110" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="auth_caption" value="Entra ID 로그인&lt;br&gt;단일 사용자만 허용" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=top;fontFamily=NanumGothic;fontSize=13;fontColor=#263F56;" vertex="1" parent="1">
+          <mxGeometry x="248" y="305" width="190" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="app" value="App Service" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#1484BD;strokeColor=#1484BD;fontFamily=NanumGothic;fontSize=15;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=5;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="572" y="328" width="140" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="app_caption" value="Python · Streamlit&lt;br&gt;CRUD · 통계 · 예산 관리" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=top;fontFamily=NanumGothic;fontSize=13;fontColor=#263F56;" vertex="1" parent="1">
+          <mxGeometry x="532" y="435" width="220" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="table" value="Table Storage" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#267BBD;strokeColor=#267BBD;fontFamily=NanumGothic;fontSize=15;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=5;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="943" y="262" width="128" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="table_caption" value="Expenses / Budgets&lt;br&gt;PK=사용자 ID · RK=날짜" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=top;fontFamily=NanumGothic;fontSize=13;fontColor=#263F56;" vertex="1" parent="1">
+          <mxGeometry x="903" y="361" width="208" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="blob" value="Blob Storage" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#159986;strokeColor=#159986;fontFamily=NanumGothic;fontSize=15;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=5;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1289" y="262" width="122" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="blob_caption" value="비공개 reports 컨테이너&lt;br&gt;사용자별 월간 JSON 저장" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=top;fontFamily=NanumGothic;fontSize=13;fontColor=#263F56;" vertex="1" parent="1">
+          <mxGeometry x="1249" y="361" width="202" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="func" value="Azure Functions" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#DD7820;strokeColor=#DD7820;fontFamily=NanumGothic;fontSize=15;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=5;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="953" y="510" width="129" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="func_caption" value="Timer Trigger · 매월 1일&lt;br&gt;전월 집계 JSON 저장" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=top;fontFamily=NanumGothic;fontSize=13;fontColor=#263F56;" vertex="1" parent="1">
+          <mxGeometry x="913" y="603" width="209" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="monitor" value="Azure Monitor" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#A6518B;strokeColor=#A6518B;fontFamily=NanumGothic;fontSize=15;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=5;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1291" y="517" width="118" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="monitor_caption" value="App Service / Functions&lt;br&gt;실행·오류 로그 (배포 후 확인)" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=top;fontFamily=NanumGothic;fontSize=13;fontColor=#263F56;" vertex="1" parent="1">
+          <mxGeometry x="1251" y="606" width="198" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2.4;strokeColor=#647991;" edge="1" parent="1" source="user" target="auth">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="145" y="358" as="sourcePoint"/>
+            <Array as="points">
+              <mxPoint x="194" y="358"/>
+              <mxPoint x="194" y="257"/>
+            </Array>
+            <mxPoint x="288" y="257" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1_label" value="① 로그인" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=NanumGothic;fontSize=13;fontColor=#647991;fillColor=#FFFFFF;opacity=96;" vertex="1" parent="1">
+          <mxGeometry x="148" y="187" width="175" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2.4;strokeColor=#647991;" edge="1" parent="1" source="auth" target="app">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="398" y="259" as="sourcePoint"/>
+            <Array as="points">
+              <mxPoint x="487" y="259"/>
+              <mxPoint x="487" y="361"/>
+            </Array>
+            <mxPoint x="572" y="361" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2_label" value="② 사용자 인증 확인" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=NanumGothic;fontSize=13;fontColor=#647991;fillColor=#FFFFFF;opacity=96;" vertex="1" parent="1">
+          <mxGeometry x="439" y="281" width="175" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2.4;strokeColor=#647991;" edge="1" parent="1" source="user" target="app">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="147" y="388" as="sourcePoint"/>
+            <Array as="points">
+              <mxPoint x="380" y="388"/>
+              <mxPoint x="380" y="395"/>
+            </Array>
+            <mxPoint x="572" y="395" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3_label" value="③ HTTPS 화면 이용" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=NanumGothic;fontSize=13;fontColor=#647991;fillColor=#FFFFFF;opacity=96;" vertex="1" parent="1">
+          <mxGeometry x="269" y="359" width="175" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2.4;strokeColor=#647991;" edge="1" parent="1" source="app" target="table">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="712" y="362" as="sourcePoint"/>
+            <Array as="points">
+              <mxPoint x="820" y="362"/>
+              <mxPoint x="820" y="304"/>
+            </Array>
+            <mxPoint x="943" y="304" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4_label" value="④ 지출·예산 입력·조회" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=NanumGothic;fontSize=13;fontColor=#647991;fillColor=#FFFFFF;opacity=96;" vertex="1" parent="1">
+          <mxGeometry x="738" y="321" width="175" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2.4;strokeColor=#647991;" edge="1" parent="1" source="app" target="blob">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="691" y="328" as="sourcePoint"/>
+            <Array as="points">
+              <mxPoint x="691" y="205"/>
+              <mxPoint x="1348" y="205"/>
+            </Array>
+            <mxPoint x="1348" y="262" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5_label" value="⑤ 저장된 리포트 조회" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=NanumGothic;fontSize=13;fontColor=#647991;fillColor=#FFFFFF;opacity=96;" vertex="1" parent="1">
+          <mxGeometry x="824" y="180" width="175" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2.4;strokeColor=#647991;" edge="1" parent="1" source="table" target="func">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1010" y="352" as="sourcePoint"/>
+            <Array as="points"/>
+            <mxPoint x="1010" y="510" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6_label" value="⑥ 전월 거래 조회" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=NanumGothic;fontSize=13;fontColor=#647991;fillColor=#FFFFFF;opacity=96;" vertex="1" parent="1">
+          <mxGeometry x="1034" y="423" width="175" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2.4;strokeColor=#647991;" edge="1" parent="1" source="func" target="blob">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1082" y="559" as="sourcePoint"/>
+            <Array as="points">
+              <mxPoint x="1190" y="559"/>
+              <mxPoint x="1190" y="384"/>
+              <mxPoint x="1351" y="384"/>
+            </Array>
+            <mxPoint x="1351" y="352" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7_label" value="⑦ 월간 집계 결과 저장" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=NanumGothic;fontSize=13;fontColor=#647991;fillColor=#FFFFFF;opacity=96;" vertex="1" parent="1">
+          <mxGeometry x="1179" y="399" width="175" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2.4;strokeColor=#A6518B;dashed=1;dashPattern=6 5;" edge="1" parent="1" source="func" target="monitor">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1082" y="551" as="sourcePoint"/>
+            <Array as="points"/>
+            <mxPoint x="1291" y="551" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8_label" value="⑧ 실행·오류 기록" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=NanumGothic;fontSize=13;fontColor=#A6518B;fillColor=#FFFFFF;opacity=96;" vertex="1" parent="1">
+          <mxGeometry x="1128" y="510" width="175" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2.4;strokeColor=#A6518B;dashed=1;dashPattern=6 5;" edge="1" parent="1" source="app" target="monitor">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="638" y="426" as="sourcePoint"/>
+            <Array as="points">
+              <mxPoint x="638" y="651"/>
+              <mxPoint x="1350" y="651"/>
+            </Array>
+            <mxPoint x="1350" y="597" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9_label" value="⑧ 서비스 로그" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=NanumGothic;fontSize=13;fontColor=#A6518B;fillColor=#FFFFFF;opacity=96;" vertex="1" parent="1">
+          <mxGeometry x="794" y="626" width="175" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="schedule" value="매월 1일 00:00 UTC (한국 09:00)" style="text;html=1;whiteSpace=wrap;align=center;fontFamily=NanumGothic;fontSize=14;fontColor=#9C5618;" vertex="1" parent="1">
+          <mxGeometry x="813" y="648" width="360" height="27" as="geometry"/>
+        </mxCell>
+        <mxCell id="authNote" value="App Service Authentication + Microsoft Entra ID" style="text;html=1;whiteSpace=wrap;align=left;fontFamily=NanumGothic;fontSize=13;fontColor=#526A83;" vertex="1" parent="1">
+          <mxGeometry x="258" y="141" width="650" height="28" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
